@@ -5,7 +5,7 @@ Cuando algo no sale como dice la guia, la mayoria de las veces es configuracion 
 Este protocolo separa las dos cosas **antes** de reportar. Solo se reporta lo que queda
 despues de descartar la configuracion.
 
-Lo usan los cuatro recorridos. Se activa cuando el usuario dice "reporta este fallo", o
+Lo usan los cinco recorridos. Se activa cuando el usuario dice "reporta este fallo", o
 cuando tu llegas al final de un "si algo se rompe" sin solucion.
 
 ---
@@ -24,8 +24,9 @@ reporte las lleva, y sin ellas el buzon lo rechaza.
 |---|---|---|
 | La llave de sesion | `mibot probar` | "Conexion correcta" |
 | La pagina correcta | `mibot paginas` y la elegida en `.botcake-sesion` | Es la del recorrido (`waba_` para confirmacion y salud) |
-| El saldo | Botcake > Configuracion > Facturacion | BOTCAKE AI con saldo (bot) o WhatsApp con 5 dolares o mas (confirmacion) |
+| El saldo | Botcake > Configuracion > Cuenta prepago (Saldo de la cuenta) | Botcake AI con saldo (bot) o WhatsApp con 5 dolares o mas (confirmacion) |
 | Los permisos | Que el usuario sea administrador de la pagina | Puede entrar a Botcake AI y a Configuracion |
+| La clave del CRM (crm) | `mibot crm revisar` | Lista las tablas sin «rechazo la clave» |
 | Las plantillas (confirmacion) | `mibot plantillas` | Las dos `APPROVED, UTILITY` |
 | Lo montado | `mibot verificar` o `mibot verificar-confirmacion` | Todo `OK` |
 | La version | El aviso de version nueva al abrir la sesion | No hay version nueva sin instalar |
@@ -72,7 +73,7 @@ Escribe un archivo `reporte-fallo.json` en la carpeta del proyecto, con esta for
 }
 ```
 
-- `recorrido`: `bot`, `comentarios`, `confirmacion`, `salud` o `instalacion`.
+- `recorrido`: `bot`, `comentarios`, `confirmacion`, `salud`, `crm` o `instalacion`.
 - `salida`: **literal**. Es la prueba de que el fallo existe; un resumen no sirve.
 - `comprobaciones`: **al menos tres**, las del paso 2, con su resultado real.
 - No escribas la version, el sistema ni el identificador de la instalacion: los pone el comando.

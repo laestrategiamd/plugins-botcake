@@ -51,6 +51,11 @@ configuracion**: no deja escribir el prompt, ni subir archivos, ni elegir el mod
 *Instruccion*, *Herramientas*, *Conocimiento* y *Comportamiento*, esta conectada. Si ve el
 aviso de conectar la billetera, no lo esta.
 
+Ademas, Botcake AI tiene que estar conectado en la pagina: Botcake > **Configuracion >
+Integraciones** > tarjeta **AI** (la de la billetera de Pancake). Si la pagina usa su propia
+clave de ChatGPT en vez de Botcake AI, la vista previa del agente responde *"Hmm... parece
+que algo esta mal"* y el bot no va a contestar.
+
 **Y el saldo.** Conectada no quiere decir con saldo. En Botcake > **Configuracion > Cuenta
 prepago** (la direccion termina en `/settings/billing`) sale el **Saldo de la cuenta**. Con
 menos de 2 USD la base de conocimiento no se indexa y el bot no contesta, sin ningun aviso
@@ -58,6 +63,12 @@ de Botcake. Si tiene menos de 2 USD, que recargue (boton **Recargar**) antes de 
 Cuando ya este guardada la llave de sesion (Fase 6), `mibot saldo` lo comprueba, y
 `mibot subir-kb` no sube nada con menos de eso. La recarga
 automatica existe, pero no siempre salta: hay que mirarla cada semana.
+
+**Si el bot va en WhatsApp, tambien gasta el saldo de WhatsApp.** Desde el 1 de octubre de
+2026 Meta cobra los mensajes de servicio (los que no son plantilla): cada numero tiene 1.000
+gratis al mes y, del 1.001 en adelante, cada uno cuesta lo mismo que una plantilla de
+Utilidad de su pais. **Las respuestas del bot cuentan**, y las de las pruebas tambien.
+Diselo antes de empezar, para que no le sorprenda el consumo.
 
 **Si no lo esta:** lo tiene que conectar **el dueno de la cuenta**, porque es un tema de
 facturacion — se le va a cobrar el consumo del bot ahi. No lo hagas tu ni le pidas datos de

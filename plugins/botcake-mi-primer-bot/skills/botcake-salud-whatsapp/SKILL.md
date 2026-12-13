@@ -111,11 +111,16 @@ Meta y pueden variar un poco: si no la encuentra, que te describa lo que ve.
 
 Con `mibot` y el navegador del plugin, sin que el usuario exporte nada:
 
-- `mibot plantillas`: que plantillas tiene, en que estado y en que categoria.
+- `mibot plantillas`: que plantillas tiene, en que estado y en que categoria. Ademas de
+  aprobada, pendiente y rechazada, una plantilla puede estar **pausada o desactivada por baja
+  calidad** (muchas personas la bloquearon o la reportaron). Si vino porque "mis plantillas
+  no salen", busca primero ese estado.
 - Si hizo la confirmacion de pedidos: `mibot verificar-confirmacion`.
 - Las secuencias (`botcake.io/<pagina>/sequence`) y las difusiones
   (`botcake.io/<pagina>/broadcast`): leerlas como texto en el navegador del plugin, sin fotos
-  de pantalla. Cuantas hay encendidas, cada cuanto mandan y a quien.
+  de pantalla. Cuantas hay encendidas, cada cuanto mandan y a quien. Una difusion recien
+  mandada puede marcar "0 enviados" en la lista y en su detalle durante los primeros minutos
+  aunque ya haya salido: no la leas como fallida; vuelve a mirarla media hora despues.
 - Si tiene el bot que conversa: lo primero que contesta a un "Hola". Que le escriba "Hola" al
   bot desde su WhatsApp personal o cualquier otro que tenga a mano (nunca desde el numero del negocio) y que te
   copie la respuesta, o la lees tu con `mibot respuestas "<su nombre>"`. Si tiene un mensaje de

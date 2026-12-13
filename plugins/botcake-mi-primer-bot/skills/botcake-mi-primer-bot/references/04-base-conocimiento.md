@@ -54,6 +54,7 @@ R: 12.000 pesos. Gratis en compras desde 150.000 pesos.
 ## 7. PREGUNTAS FRECUENTES
 ## 8. OBJECIONES Y COMO RESPONDERLAS
 ## 9. LO QUE NO HACEMOS
+## 10. NO CONFUNDIR (solo si hay productos o planes de nombre parecido)
 ```
 
 **La seccion 8 es la que casi nadie pone y la que mas vende.** Son las respuestas a lo que
@@ -62,7 +63,18 @@ verlo en persona". Preguntale al usuario cuales son las tres objeciones que mas 
 como las responde el mejor vendedor del equipo. Eso va aqui, con esas palabras.
 
 **La seccion 9 evita mentiras.** Lo que el negocio NO vende, NO hace y NO cubre, escrito
-explicito. Sin esto, el bot rellena huecos inventando.
+explicito. Sin esto, el bot rellena huecos inventando. Se escribe como hechos, en
+impersonal ("No hacemos envios fuera del pais"), sin decir que hace el bot. Una linea como
+"lo que no esta en el catalogo lo confirma una persona del equipo" hace que el bot conteste
+"no tenemos eso en el sistema" y no pase la conversacion, aunque el prompt mande pasarla:
+lo que hace el bot cuando algo no existe va solo en el prompt. Cuidado tambien con las
+frases absolutas: "somos marca propia y exclusiva" hace que el bot niegue otras marcas que
+el negocio si vende.
+
+**La seccion 10 evita cruces.** Si hay dos productos o planes de nombre parecido, se
+ponen juntos con su diferencia en una linea ("Pan integral: con harina integral. Pan
+multigrano: con semillas. No son el mismo."). Cada producto con su nombre oficial, y los
+apodos aparte, como otros nombres del mismo producto. Si hay enlaces, uno por producto.
 
 ---
 
@@ -74,6 +86,16 @@ explicito. Sin esto, el bot rellena huecos inventando.
 - **Un dato en un solo sitio.** Si el horario esta en la seccion 5 y otra vez en las
   preguntas frecuentes, algun dia van a decir cosas distintas.
 - **Lo que no se sabe, no se escribe.** Va a la lista de PENDIENTES de `mi-bot.json`.
+  Tampoco a medias: "La sesion dura una hora y no necesita reposo: POR CONFIRMAR" hace que
+  el bot afirme lo de antes de la marca, aunque el prompt le diga que no. Si un dato esta
+  sin confirmar, se escribe solo el tema, sin el dato, o no se escribe.
+- **Promociones con fecha de fin, y con el precio como lo dice el cliente.** Si hay un
+  anuncio pautado, su precio va escrito como lo escribiria quien lo vio ("vi en la
+  publicidad el combo a 50.000"): si no esta, el bot desmiente el anuncio. Los cupos y las
+  existencias no se escriben, porque cambian solos.
+- **Cuentas ya hechas.** El bot suma mal. Para las cantidades que mas se piden, deja el
+  precio calculado, envio incluido: "2 unidades: 170.000 COP. 3 unidades: 255.000 COP.
+  Las dos con envio gratis."
 - **Cada producto con los nombres que usa la gente**, no solo el oficial. Si la base dice
   "Plan Emprendedor" y el cliente pregunta por "el plan mas barato", el bot tiene que poder
   encontrarlo. Un bot real nego que existiera un producto porque la base no lo nombraba
@@ -90,8 +112,13 @@ explicito. Sin esto, el bot rellena huecos inventando.
 
 ## Si el negocio tiene catalogo en el POS de Pancake
 
-No copies los productos al archivo. El agente de Botcake se puede conectar al catalogo y
-leer precios y existencias al dia. Copiarlos a mano significa que en dos meses el bot
+Antes de darlo por fuente, preguntale al usuario donde cambia un precio cuando sube, donde
+lleva el inventario real y en que sistema anota una venta que entra por WhatsApp. Si la
+respuesta es otro programa o su pagina web, el POS esta viejo y el bot cotizaria mal: en
+ese caso se trabaja como si no hubiera catalogo.
+
+Si el POS si es la fuente, no copies los productos al archivo. El agente de Botcake se
+puede conectar al catalogo y leer precios y existencias al dia. Copiarlos a mano significa que en dos meses el bot
 cotiza con precios viejos.
 
 En ese caso, en la base de conocimiento va todo **menos** productos y precios, y en el
@@ -120,6 +147,12 @@ prompt se le dice que los productos los consulta en el catalogo.
    escribiria el dueno.
 5. Fechas absolutas, no relativas.
 6. Cada producto aparece tambien con el nombre con que lo pide la gente.
+7. Los datos duros (horario, telefono, precios, nombre del asistente) dicen lo mismo en
+   todos los sitios donde aparecen: el prompt, la base, el horario de la pagina, el mensaje
+   de bienvenida, la web y las respuestas rapidas que usa el equipo. Si el equipo contesta
+   una cosa y el bot otra, el cliente lo nota.
+8. Si la base trae enlaces de video de YouTube, abre cada uno sin iniciar sesion: tiene que
+   verse. Un video privado le llega al cliente como un enlace que no abre.
 
 Guardala como `conocimiento-<negocio>.txt` y dile la ruta al usuario. No la pegues en el
 chat.

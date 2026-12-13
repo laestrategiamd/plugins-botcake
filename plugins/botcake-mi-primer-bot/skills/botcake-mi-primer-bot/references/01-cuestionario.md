@@ -51,12 +51,16 @@ en el camino completo.
 12. **Hay algo que la gente pregunte mucho y no vendas?** (Para que el bot sepa decir que no
     lo tiene, en vez de inventar.)
 13. **Tienes promocion vigente? Hasta cuando?** (Ojo: las promociones vencen. Anota la fecha
-    y avisale que hay que actualizarla ese dia.)
+    y avisale que hay que actualizarla ese dia.) Si tiene un anuncio pautado, pidele el
+    precio exacto que sale en el anuncio: si el bot no lo conoce, lo desmiente.
 14. **Como se cotiza lo que vendes: precio fijo, por medida, por proyecto?**
 
 > ⚠️ Si el negocio tiene el catalogo cargado en el POS de Pancake, **no copies los precios
 > aqui**. Anotalo en `mi-bot.json` y en la Fase 5 se conecta el catalogo, que se mantiene
 > solo. Copiar precios a mano garantiza que en dos meses el bot cotice mal.
+> Antes, preguntale tres cosas: donde cambia un precio cuando sube, donde lleva el
+> inventario real y en que sistema anota una venta que entra por WhatsApp. Si la respuesta
+> es otro programa o su pagina web, el POS no esta al dia y no sirve de fuente.
 
 ---
 
@@ -108,7 +112,9 @@ todo".
 
 26. ★ **En que casos quieres que el bot deje de contestar y te pase la conversacion?**
     Ejemplos para ofrecerle: cliente molesto, reclamo, pide hablar con alguien, quiere
-    negociar precio, pregunta algo que el bot no sabe.
+    negociar precio, pregunta algo que el bot no sabe. Si un caso usa una palabra que sale
+    en preguntas normales ("cuotas", "envio"), preguntale que parte contesta el bot y en que
+    momento exacto pasa a una persona. Si no, el bot pasa conversaciones de mas.
 27. **Que le dice el bot al cliente cuando pasa a una persona?** (Importante: no prometer un
     tiempo que no se cumple. "En un momento te escribe alguien del equipo" es mejor que "en
     5 minutos".)
@@ -125,10 +131,13 @@ todo".
     es el dato, como lo suele decir el cliente, en que formato se anota y "si no lo dijo,
     vacio". Esa instruccion es la que usa el bot para anotarlo solo (paso 8 del montaje).
 30. ★ **De usted o de tu?**
-31. **Emojis: si, pocos, o ninguno?**
+31. **Emojis: si, pocos, o ninguno?** (Si dice "pocos", la regla se escribe como indica
+    `03-prompt.md`: un tope solo, como "maximo dos", el bot lo lee como "ninguno".)
 32. **Mensajes cortos o explicados?** (En WhatsApp, cortos casi siempre.)
 33. **Hay palabras que uses siempre o que no quieras que use?**
 34. **Quieres que el bot tenga nombre propio?** (Ejemplo: "Hola, soy Ana del equipo de...")
+    Si lo tiene, que quede claro si es hombre o mujer, y que sea el mismo nombre que usa el
+    equipo cuando contesta.
 35. **Pasame un ejemplo de una conversacion tuya que salio bien.** Vale una captura o un
     copiar y pegar. Es la fuente mas util de todo el cuestionario: de ahi sale el tono real.
 

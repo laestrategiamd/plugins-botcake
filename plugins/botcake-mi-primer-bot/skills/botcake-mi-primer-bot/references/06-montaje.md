@@ -146,7 +146,9 @@ Si dice **saldo insuficiente** (menos de 2 USD), que recargue el dueno de la cue
 seguir: Botcake > **Configuracion > Cuenta prepago** > **Recargar** (los datos de pago los
 escribe el, nunca tu). Si `mibot` no pudo leer el saldo, que te diga cuanto sale en **Saldo de
 la cuenta** en esa misma pantalla. Avisale que la recarga automatica existe pero no siempre
-salta: conviene mirar el saldo cada semana.
+salta: conviene mirar el saldo cada semana. La forma mas rapida de mirarlo: en cualquier
+pantalla de su pagina en Botcake, la barra lateral **USAGE** muestra las dos billeteras,
+**WA $** (WhatsApp) y **BOTCAKE AI $** (la IA).
 
 ### Paso 5. Crear el agente vacio `[lo hace el usuario, tu le indicas]`
 
@@ -158,6 +160,22 @@ Guialo pantalla por pantalla:
 > 4. ⚠️ **Deja SIN marcar la casilla "Usar como agente predeterminado".** Esa casilla es la
 >    que lo pone a atender, y todavia no lo hemos probado.
 > 5. Guardar.
+
+**Si la pagina no tiene ningun agente todavia**, Botcake no muestra ese formulario:
+**Crear nuevo agente** lo crea solo (una animacion de unos 10 segundos; si hay tienda en el
+POS, la escanea) y abre **"Verifica tu informacion"** con una descripcion del negocio que
+puede traer promesas que el negocio no hace. Que pulse **Omitir**: nace un agente vacio
+llamado "Assistant #1", **marcado como agente predeterminado**. Que le cambie el nombre y
+le quite la marca de predeterminado en **Botcake AI > Lista de Agentes**. Si no se la
+quita y la Respuesta predeterminada de la pagina esta apagada, ese agente contesta solo a
+todos los mensajes de la pagina desde ese momento, sin pasar por el flujo y sin haberlo
+probado.
+
+**Si al abrir el agente sale "Conectar a la billetera Pancake"** aunque la pagina ya tenga
+billetera con saldo, que pulse **Conectar** ahi mismo, dentro del editor del agente.
+Mientras no lo haga, el agente no contesta (el registro de errores marca 4003 "Model not
+active"), pero la base de conocimiento si se indexa: `mibot verificar` puede salir bien
+con el agente mudo.
 
 Cuando termine, lees el identificador del agente de la direccion de la pantalla
 (`.../agents/<numero>`) y lo guardas en `mi-bot.json` (`montaje.agente_id`). Compruebalo:
@@ -263,10 +281,15 @@ Van todos seguidos, en un solo recorrido por la pantalla:
 |--------|-------|--------------|
 | **Modo Detalle** | Dentro del agente, arriba: un boton que dice **«Detalle ▾»** o **«Rapido ▾»**, al lado de «Mejoras de IA» | Clic en ese boton y, en el menu que se abre, elegir **Detalle** (la opcion elegida lleva ✓). Si la pantalla pide guardar: **Guardar** y **Confirmar**. En Rapido el bot no lee el prompt completo. Se comprueba a ojo: recargar la pagina, abrir otra vez ese menu y ver el ✓ en Detalle. |
 | **Historial de chat** | Botcake AI > General > *Habilitar historial de chat* | **ENCENDIDO**. Si esta apagado el bot no recuerda nada y repite las mismas preguntas, por mucho que el prompt lo prohiba. Es la queja numero uno. |
-| **Audiencia** | Botcake AI > General | **Todos**. En "Administradores" solo le contesta a los administradores de la pagina: sirve para probar, pero si se queda asi el bot no atiende a nadie. |
-| **Modelo** | Dentro del agente | El que el usuario prefiera segun su presupuesto. Uno mas caro no arregla un prompt malo. |
-| **Pausa cuando contesta una persona** | Configuracion > Conversacion de Pancake > *Cuando el personal responde* > **Pausar Botcake AI** | Encendido, con la duracion en **1 hora** (es el maximo que ofrece). Es lo que evita que el bot escriba encima de un asesor. No confundir con el interruptor vecino "Pausar Bot", que apaga todos los flujos. |
-| **Horario** | Configuracion > Horario de funcionamiento | Solo si el usuario NO quiere que conteste de noche. Si quiere 24 horas, no se toca. El horario de aqui, el del prompt y el de la base tienen que ser el mismo. |
+| **Audiencia** | Botcake AI > General | **Todos**. En "Administradores" solo le contesta a los administradores de la pagina, y **no reconoce un numero de WhatsApp como administrador**: no sirve para probar por WhatsApp. Las pruebas van con la palabra clave de la Fase 8. |
+| **Longitud maxima de un mensaje** | Botcake AI > General | **1000**. Con un valor bajo (por ejemplo 200) Botcake parte cada respuesta en 2 o 3 mensajes: cada pedazo se cobra, y una frase ancla partida en dos no la encuentra el revisor. |
+| **Espera antes de responder** (smart delay) | Botcake AI > General | **10 segundos**. Viene en "Enviar inmediatamente": si el cliente manda dos mensajes seguidos, el bot contesta dos veces o suma mal las cantidades. |
+| **Voz a texto** | Botcake AI > General | **Encendido**, y "Omitir mensajes que contienen voz" **apagado**. Asi el bot escucha las notas de voz. |
+| **Modelo** | Dentro del agente | **gpt-5-mini** para empezar: la tabla oficial de Botcake lo da como el de mejor valor para atencion y ventas (el selector solo trae modelos de OpenAI). Con este modelo el prompt tiene que prohibir el voseo y la raya, y no llevar marcas internas (`03-prompt.md`): si las lleva, se las escribe al cliente. Tarda mas en contestar. En la prueba 3 de la Fase 8 se comprueba que busca en la base; si no busca, `08-cuando-falla.md`. Uno mas caro no arregla un prompt malo, y **cada cambio de modelo obliga a repetir todas las pruebas**. |
+| **Importar producto** (solo si la pagina tiene tienda en el POS) | Dentro del agente, pestana **Herramientas** > **Pancake POS** | **Ningun producto**, si los productos estan en la base de conocimiento. Viene en "Importar todo": asi el agente ofrece productos del POS que no estan en la base, agotados incluidos, y una regla del prompt no lo frena. |
+| **Seguimiento automatico** (mensajes cuando el cliente no contesta) | Dentro del agente | Decidelo con el usuario. Trae clientes de vuelta, pero tambien le escribe a quien el bot ya paso a una persona y sigue esperando. Si se enciende, se revisa en la primera semana junto a las conversaciones con `Asesor`; antes de quitarlo, mirar cuantos clientes contestan a esos mensajes. |
+| **Pausa cuando contesta una persona** | Configuracion > Conversacion de Pancake > *Cuando el personal responde* > **Pausar Botcake AI** | Encendido. La **Duracion de pausa** viene en 3 minutos y llega hasta **24 horas**: elige con el usuario lo que tarda su equipo en terminar de atender un chat (con 3 minutos el bot vuelve a escribir en medio de la conversacion del asesor). Si la pantalla deja elegir como vuelve la IA, elige "despues del tiempo de pausa". Es lo que evita que el bot escriba encima de un asesor, pero **solo salta cuando el asesor escribe texto a mano** en el Multichat: si manda una plantilla o un flujo, la IA sigue contestando. No confundir con el interruptor vecino "Pausar Bot", que apaga todos los flujos. |
+| **Horario** | Configuracion > Horario de funcionamiento (en el menu nuevo puede salir como **Horario laboral**, en el primer nivel) | Solo si el usuario NO quiere que conteste de noche. Si quiere 24 horas, no se toca. El horario de aqui, el del prompt y el de la base tienen que ser el mismo. |
 
 Guardar en esta pantalla tambien escribe en el agente: por eso el paso 11 vuelve a revisar
 la base de conocimiento.
@@ -289,6 +312,13 @@ Lo relee y te dice cuantos pasos quedaron.
 Si avisa que una etiqueta "solo vive en Botcake", para: esa etiqueta no se ve en la bandeja
 de Pancake. Que el usuario la borre en Botcake y repites.
 
+**Si alguna etiqueta del bot ya existia** en la pagina (`mibot estado` las lista antes de
+montar), `mibot montar` la reutiliza. Antes, pregunta al usuario si su pagina tiene
+secuencias y que revise en Botcake > **Automatizacion** > **Secuencias** que ninguna
+arranque con esa etiqueta: si alguna arranca con ella, cada cliente que el bot etiquete
+entra en esa secuencia. En ese caso, cambia el nombre de esa etiqueta en `mi-bot.json`
+antes de montar.
+
 **Publicar** `[lo hace el usuario, tu le indicas]`. `mibot montar` deja el flujo como
 borrador, y un borrador no se puede conectar a nada (Botcake responde "El Flujo
 seleccionado no tiene contenido"):
@@ -309,7 +339,9 @@ mibot verificar
 Revisa por comando el prompt (los dos campos y el tope), la extraccion, que **cada
 archivo de conocimiento tenga su indice** (si alguno lo perdio con los ajustes del paso 9,
 lo repara) y que el flujo publicado sea igual al borrador. Todo tiene que salir `OK`. Si
-algo sale `MAL`, el mismo comando dice que hacer.
+algo sale `MAL`, el mismo comando dice que hacer. Lo que no ve: si el agente pide
+"Conectar a la billetera Pancake" (paso 5). Con todo en `OK` el agente puede seguir mudo
+por eso; lo delata la primera prueba de la Fase 8.
 
 **No conectes el punto de entrada todavia.** Un flujo que no esta conectado a un punto de
 entrada **no se dispara nunca**, y no da ningun error: se ve perfecto en el editor y no le

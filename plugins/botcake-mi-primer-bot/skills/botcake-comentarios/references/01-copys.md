@@ -48,7 +48,9 @@ texto publico y dejar solo "escribenos por WhatsApp". Preguntale si quiere el en
 1. **Apertura:** saludo mas gracias por comentar ("¡Gracias por escribirnos!", "¡Que gusto
    leerte!").
 2. **El nombre:** `{{user_full_name}}` tal cual, solo en los **publicos**. Botcake lo cambia
-   por el nombre de la persona. En los privados no va.
+   por el nombre de la persona. En los privados no va. Nunca al principio del texto: el
+   cuadro de Botcake rechaza un texto que empieza por `{{user_full_name}}`. Va despues del
+   saludo, como en la plantilla.
 3. **Una frase de ayuda general** (sin productos).
 4. **Una sola llamada a WhatsApp:** el enlace en Facebook, el numero en Instagram.
 5. **Dos o tres emojis** de la marca, los mismos en todos.
@@ -141,7 +143,8 @@ no estan «ratas» (esta dentro de «baratas») ni «timo» (esta dentro de «ul
 ## Antes de dar los textos por buenos
 
 1. Ningun texto lista productos ni tipos.
-2. Los seis publicos llevan `{{user_full_name}}` escrito tal cual; los privados no.
+2. Los seis publicos llevan `{{user_full_name}}` escrito tal cual, y ninguno empieza por
+   el; los privados no lo llevan.
 3. Facebook con enlace (si el usuario lo acepto); Instagram con el numero escrito.
 4. Los seis publicos son distintos entre si, y los cinco privados tambien.
 5. Sin rayas ni puntos medios.

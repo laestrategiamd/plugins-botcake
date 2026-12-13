@@ -28,7 +28,7 @@
       "nombre": "confirmacion_pedido",
       "encabezado": "",
       "cuerpo": "",
-      "variables": ["FULL_NAME", "ORDER_ID", "ITEMS", "COD", "FULL_ADDRESS", "PHONE_NUMBER"],
+      "variables": ["FULL_NAME", "DISPLAY_ID", "ITEMS", "COD", "FULL_ADDRESS", "PHONE_NUMBER"],
       "ejemplos": [],
       "estado": "",
       "categoria": ""
@@ -37,7 +37,7 @@
       "nombre": "recordatorio_confirmacion",
       "encabezado": "",
       "cuerpo": "",
-      "variables": ["FULL_NAME", "ORDER_ID", "ITEMS", "COD"],
+      "variables": ["FULL_NAME", "DISPLAY_ID", "ITEMS", "COD"],
       "ejemplos": [],
       "estado": "",
       "categoria": ""

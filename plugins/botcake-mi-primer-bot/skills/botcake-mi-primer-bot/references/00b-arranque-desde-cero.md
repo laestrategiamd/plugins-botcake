@@ -63,6 +63,11 @@ Tropiezos conocidos (los dos salen en la doc oficial):
   **Pancake como aplicacion predeterminada y Botcake como "aplicacion social"**, y se
   ajusta desde la configuracion de la propia pagina de Facebook (Messenger conversation
   routing). Guarda esta nota para la fase de pruebas.
+  Si la pagina tiene activa la IA de Meta (Business Agent), segun la documentacion oficial
+  cada respuesta de Botcake la pausa 7 dias en esa conversacion, y Botcake necesita el
+  permiso **"Tomar el control de la conversacion"**: en Facebook, Configuracion de la
+  pagina > **Mensajeria avanzada** > app **Botcake** (y **Pancake**, si la usa) > **Editar**
+  > activarlo. Detalle en `08-cuando-falla.md`.
 
 Al conectar, Pancake trae las conversaciones de los **ultimos 14 dias**.
 
@@ -114,7 +119,10 @@ enviar plantillas.
    con la cuenta de Pancake. Aceptar todos los permisos.
 2. Elegir la plataforma (Messenger, Instagram, WhatsApp...).
 3. **+ Conectar** → seleccionar la pagina → **Activar**.
-4. Si la pagina no aparece en la lista: boton **Reconectar**.
+4. Si la pagina no aparece en la lista: que mire primero las pestanas **Inactiva** y
+   **Oculta** de arriba de la lista de paginas (una pagina inactiva u oculta no sale en la
+   pestana **Activa**). Si
+   tampoco esta ahi: boton **Reconectar**.
 5. Si Botcake ofrece su **asistente de inicio** (modo principiante / profesional), que
    elija **profesional**: este plugin lo va a guiar con su propio metodo y el asistente
    duplicaria el trabajo.

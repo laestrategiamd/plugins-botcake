@@ -32,6 +32,9 @@
 //   mibot encender-confirmacion                   enciende los 3 pasos (solo con un si del usuario)
 //   mibot apagar-confirmacion                     los apaga
 //
+// CRM de Pancake (skill pancake-crm; lee .crm-sesion):
+//   mibot crm                                     ayuda del recorrido del CRM
+//
 // Fallos:
 //   mibot reportar <reporte.json> [--enviar]      arma el reporte (y con --enviar lo manda al buzon)
 'use strict';
@@ -414,12 +417,13 @@ async function preguntar(bc, id, mensaje) {
 async function respuestas(bc, buscar) {
   const p = fs.existsSync(PROY) ? cargarProyecto() : {};
   const nombres = new Map((await bc.campos()).map((c) => [String(c.id), c.name]));
+  const nombresTag = new Map((await bc.etiquetas()).map((t) => [String(t.id), t.name]));
   // Con nombre o telefono se usa el buscador de Botcake, que solo devuelve a quien coincide: nunca
   // se imprimen otros clientes reales (ensayo del 8-oct-2026: salian 20 nombres al no encontrar).
   const cand = (buscar || '').trim() ? await bc.buscarClientes(buscar.trim(), 5) : (await bc.clientes(1, 3));
   if (!cand.length) {
     console.log(buscar
-      ? `No encontre a nadie con "${buscar}". Revisa como esta escrito el nombre, o prueba con el telefono.`
+      ? `No encontre a nadie con "${buscar}". Busca por el nombre tal como sale en el chat: por telefono el buscador no encuentra.`
       : 'No hay clientes recientes en esta pagina.');
     return 1;
   }
@@ -427,7 +431,9 @@ async function respuestas(bc, buscar) {
     const info = await bc.clienteInfo(c.id);
     console.log(`\n${c.full_name || c.name || '?'} ${c.phone_number || ''} (id ${c.id})`);
     if (!info) { console.log('  (sin informacion)'); continue; }
-    const tags = (info.tags || []).map((t) => (typeof t === 'object' ? t.name || t.text || t.label || JSON.stringify(t) : t));
+    // La ficha puede traer las etiquetas como ids: se traducen al nombre.
+    const tags = (info.tags || []).map((t) => (typeof t === 'object' ? t.name || t.text || t.label || JSON.stringify(t)
+      : nombresTag.get(String(t)) || t));
     console.log(`  Etiquetas: ${tags.length ? tags.join(', ') : 'ninguna'}`);
     for (const f of info.fields || []) {
       if (f.value == null || f.value === '') continue;
@@ -529,7 +535,11 @@ function construir(agenteId, campoPreg, campoResp, tagBot, tagAsesor, tagFallo, 
     const frase = r.frase;
     // La frase va dentro del mensaje: puede salir al empezar la oracion o en medio. El
     // "contiene" de Botcake distingue mayusculas, asi que se busca con la primera letra en las dos.
-    const variantes = [...new Set([frase, frase[0].toUpperCase() + frase.slice(1), frase[0].toLowerCase() + frase.slice(1)])];
+    // La IA a veces escribe la frase sin tildes, sin los signos de apertura o con otra mayuscula.
+    const base = [frase, frase.normalize('NFD').replace(/[\u0300-\u036f]/g, '')];
+    const sinSigno = base.map((f) => f.replace(/^[¿¡]+/, ''));
+    const variantes = [...new Set([...base, ...sinSigno].filter(Boolean)
+      .flatMap((f) => [f, f[0].toUpperCase() + f.slice(1), f[0].toLowerCase() + f.slice(1)]))];
     cards.push({ key: key(), type: 'and', config: {},
       condition: [
         { cuf_id: campoResp, cuf_type: 1, filter_type: 'contains', label: 'Respuesta IA', title: 'Respuesta IA', type: 'cuf', value: null, values: variantes },
@@ -739,9 +749,9 @@ function estadoPlantillas(c, hay) {
     else if (x.status === 'APPROVED' && x.category === 'UTILITY') listas++;
     else if (x.status === 'APPROVED') {
       console.log('    Meta la aprobo como MARKETING: cada envio cuesta varias veces mas y Meta limita cuantos recibe cada persona.');
-      console.log('    Hay que quitarle lo que suene a venta y mandarla otra vez con otro nombre (terminado en _2).');
+      console.log('    Hay que quitarle lo que suene a venta y mandarla otra vez con un nombre distinto de verdad (no basta con anadir _2).');
     } else if (x.status === 'REJECTED') {
-      console.log('    Meta la rechazo. Hay que corregir el texto y mandarla con otro nombre (terminado en _2).');
+      console.log('    Meta la rechazo. Hay que corregir el texto y mandarla con un nombre distinto de verdad (no basta con anadir _2).');
     } else console.log('    Meta la esta revisando. Tarda de minutos a 48 horas.');
   }
   guardarProyecto(c, CONF);
@@ -1113,6 +1123,7 @@ function limpiarPrivado(texto) {
   let n = 0;
   const tapar = (re, por) => { t = t.replace(re, (...m) => { n++; return typeof por === 'function' ? por(...m) : por; }); };
   tapar(/eyJ[\w-]{10,}(?:\.[\w-]+){0,2}/g, '[llave]');
+  tapar(/\b[0-9a-f]{32}\b/gi, '[llave]'); // clave del CRM
   tapar(/\b(access_token|api_key|token)=[^\s&"']+/gi, (m, k) => `${k}=[llave]`);
   tapar(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[correo]');
   tapar(/\b(?:waba|igo|web)_\w+/g, '[pagina]');
@@ -1187,6 +1198,7 @@ async function main() {
   if (cmd === 'montar') return montar(argv.slice(1));
   if (cmd === 'confirmacion') return confirmacion(argv.slice(1));
   if (cmd === 'reportar') return reportar(args, argv);
+  if (cmd === 'crm') return require('./crm.cjs').crm(argv.slice(1));
 
   const bc = new Botcake();
   switch (cmd) {

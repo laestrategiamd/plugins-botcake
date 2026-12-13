@@ -13,6 +13,19 @@ referencias a elementos cambian cada vez que la pantalla cambia: no reutilices u
 Evita las fotos de pantalla: gastan mucho. Usa la lectura de la pantalla como texto, y
 las fotos solo cuando el usuario tenga que ver algo.
 
+Desde el rediseno de 2026, la pantalla de comentarios de Botcake separa las funciones
+basicas de las avanzadas. Si una pestana o un interruptor de esta guia no esta donde dice,
+buscalo en la parte de funciones avanzadas de esa misma pantalla antes de darlo por
+perdido. Las direcciones (`botcake.io/<identificador>/comment`) no cambiaron.
+
+> 🔴 **Los interruptores de arriba de la pantalla de comentarios guardan al instante**, sin
+> pasar por "Guardar y activar": "Respuesta automatica a comentarios", "Bandeja de entrada
+> automatica" y los de la IA (es probable que "Responder segun publicaciones especificas",
+> en la misma fila, tambien). Y guardar el primer texto publico puede encender solos los dos
+> primeros. Por eso el orden de esta fase:
+> primero el mensaje privado (paso 2, no responde a nadie), despues el "si" del usuario, y
+> solo despues la pantalla de comentarios (pasos 3 a 6).
+
 ---
 
 ## Paso 1. Entrar `[el usuario inicia sesion]`
@@ -71,17 +84,40 @@ Es un flujo, o sea un pequeño camino de pasos que Botcake ejecuta. Su primer pa
 
 ---
 
+## Antes del paso 3: el "si"
+
+El flujo del paso 2 no le escribe a nadie mientras no este enlazado. Lo que sigue si: en la
+pantalla de comentarios todo guarda al instante y desde el primer texto la pagina puede
+empezar a responder a clientes reales. Antes de abrirla, pregunta con estas palabras:
+
+> "El mensaje privado ya esta listo. Lo que sigue es cargar las respuestas en la pantalla de
+> comentarios de Botcake, y esa pantalla se enciende sola al guardar: desde que cargue el
+> primer texto, cada persona que comente en tu pagina va a recibir la respuesta publica y el
+> mensaje privado, y se van a ocultar los comentarios con telefonos, enlaces o las palabras
+> de la lista. ¿Lo cargo y lo enciendo?"
+
+Sin un "si" con palabras, no abres `botcake.io/<identificador>/comment`. Si dice que no o
+que despues, guardas `mis-comentarios.json` con `encendido: false` y ahi queda: el mensaje
+privado queda listo y los textos aprobados quedan guardados para el dia que diga que si.
+
+---
+
 ## Paso 3. Las seis respuestas publicas
 
-1. Ve a `botcake.io/<identificador>/comment`, pestaña **Comentarios**.
+1. Ve a `botcake.io/<identificador>/comment`, pestaña **Comentarios**. Lee primero como
+   estan los interruptores de arriba y no toques **Responder segun publicaciones
+   especificas**: encendido, solo responden las publicaciones configuradas una por una y
+   todo lo que montas aqui deja de aplicar al resto.
 2. Enciende los interruptores **Respuesta automatica a comentarios** y **Bandeja de
-   entrada automatica**. Si la pantalla dice "Has desactivado la respuesta automatica",
-   es que el primero esta apagado: enciendelo y aparece el panel.
+   entrada automatica** (guardan al instante). Si la pantalla dice "Has desactivado la
+   respuesta automatica", es que el primero esta apagado: enciendelo y aparece el panel.
 3. En "Comentarios predeterminados": el primero con **Crear nuevo**; los otros cinco con
    **Añadir nuevo** (aparece despues de guardar el primero).
 4. En la ventana, escribe el texto en el cuadro "Responder comentario nivel 1". Al
    teclear `{{user_full_name}}` tal cual, Botcake lo convierte en una pastilla con el
-   nombre. Comprueba que la pastilla quedo dentro del texto. **Guardar**.
+   nombre. Comprueba que la pastilla quedo dentro del texto. **Guardar**. Si el cuadro no
+   acepta el texto, mira si empieza por `{{user_full_name}}`: lo rechaza; el nombre va
+   despues del saludo.
 5. **Comprueba:** al terminar tienen que verse seis tarjetas, cada una con su texto y su
    pastilla de nombre.
 
@@ -131,23 +167,52 @@ contra la lista).
 
 ---
 
-## Paso 6. Guardar sin encender
+## Paso 6. Guardar y activar, y comprobar
 
-Aqui termina la Fase 3. Guarda `mis-comentarios.json` (`cuentas.<red>.montado: true`).
-**No pulses "Guardar y activar" todavia**: ese boton pone a responder a clientes reales y
-va en la Fase 4, con el "si" del usuario.
+Con el "si" ya dado (antes del paso 3), pulsa **Guardar y activar** (boton del encabezado
+de `botcake.io/<identificador>/comment`). Si el clic no responde, este codigo lo pulsa por
+dentro de la pagina:
+
+```js
+() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'Guardar y activar'); b.click(); }
+```
+
+Puede tardar mas de un minuto sin mostrar ningun aviso. No lo pulses otra vez ni corras el
+codigo dos veces: espera un minuto y sigue con la comprobacion.
+
+**Comprueba:** recarga la pagina y lee tres cosas: que "Respuesta automatica a comentarios"
+y "Bandeja de entrada automatica" siguen encendidos, que "Responder segun publicaciones
+especificas" sigue apagado, y que en la pestaña Bandeja de entrada sigue el flujo `DM ...`
+enlazado. Sin recargar no vale: la pantalla puede mostrar todo encendido sin haberlo
+guardado.
+
+Aqui termina la Fase 3. Guarda `mis-comentarios.json` (`cuentas.<red>.montado: true` y
+`cuentas.<red>.encendido: true`).
 
 ---
 
 ## Opcional: que responda el bot del primer recorrido
 
 Si el usuario ya monto su agente de inteligencia artificial con la skill hermana, Botcake
-puede usarlo para responder los comentarios en vez de los seis textos fijos: en la
-pantalla de comentarios, **Configuracion general** > **Configuracion automatica** >
-activar **IA** > elegir el agente > Guardar. Si la IA falla, responde uno de los seis
-textos. Ofrecelo solo si lo pide; consume saldo de Botcake AI como cualquier respuesta del
-agente.
+puede usarlo para responder los comentarios en vez de los seis textos fijos. Ofrecelo solo
+si lo pide, y tocalo solo con su "si": cada interruptor de esta parte guarda al instante y
+cambia lo que reciben sus clientes desde ese momento.
 
-Y un aviso: si una publicacion tiene activo "Solo responder por publicacion", esta
-configuracion general **no aplica a esa publicacion**. Si un dia un post no responde, eso
-es lo primero que se revisa.
+1. Antes: Botcake AI tiene que estar conectado en la pagina (Botcake > **Configuracion** >
+   **Integraciones** > tarjeta **AI**). Consume saldo de Botcake AI como cualquier respuesta
+   del agente.
+2. En `botcake.io/<identificador>/comment`, pestana **Botcake AI**: enciende **IA responde
+   comentarios** y, si tambien quiere que conteste el mensaje privado, **IA responde en la
+   bandeja**. Los dos guardan solos.
+3. Al encender aparece **Seleccionar agente**: una lista con el numero del agente encima de
+   su nombre. Elige el del primer recorrido; elegir tambien guarda solo.
+4. **Comprueba:** recarga y lee que los interruptores y el agente quedaron.
+
+Con la IA encendida, la pestana Comentarios esconde los seis textos fijos: siguen guardados
+y vuelven a verse al apagar la IA. La IA lee el comentario y la publicacion para contestar.
+Si la IA falla, responde uno de los seis textos.
+
+Y un aviso: el interruptor de arriba **Responder segun publicaciones especificas**, si se
+enciende, hace que solo respondan las publicaciones configuradas una por una, y esta
+configuracion general **deja de aplicar a todas las demas**. Si un dia los posts dejan de
+responder, eso es lo primero que se revisa.

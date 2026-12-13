@@ -32,7 +32,13 @@ sin limite de envios por persona. Si el texto suena a venta, Meta la pasa a Mark
 6. **Topes:** encabezado 60 caracteres y sin variables, texto 1024, cada boton 25.
 7. **Los botones son respuestas rapidas** y se llaman igual en las dos plantillas: «Sí,
    confirmar» y «Modificar datos». Si el usuario quiere otras palabras, se cambian en
-   `plantillas.boton_confirmar` y `boton_modificar` antes de enviar.
+   `plantillas.boton_confirmar` y `boton_modificar` antes de enviar. **Sin emojis, saltos
+   de linea ni formato** en los botones: si uno trae un emoji, Botcake no da un error claro
+   (solo `success: false`) y no crea ninguna de las plantillas de la tanda.
+8. **Texto alrededor de las variables.** Una plantilla corta con muchas variables (la de
+   confirmacion lleva 5 o 6) la rechaza Meta al instante y sin motivo. Cada dato va en su
+   renglon con su nombre ("Producto(s): {{3}}") y con una frase antes y una despues, como en
+   el ejemplo de abajo.
 
 ---
 
@@ -45,15 +51,20 @@ orden. Los que se usan:
 | Del POS | Que es |
 |---|---|
 | `FULL_NAME` | Nombre del cliente en el pedido |
-| `ORDER_ID` | Numero del pedido |
+| `DISPLAY_ID` | Numero del pedido, el que ve el equipo en la lista de Pedidos del POS |
 | `ITEMS` | Productos del pedido |
 | `COD` | Lo que se cobra al entregar (contra entrega) |
 | `FULL_ADDRESS` | Direccion de entrega |
 | `PHONE_NUMBER` | Telefono del cliente |
 
+**El numero del pedido va con `DISPLAY_ID`, no con `ORDER_ID`.** En algunas tiendas
+`ORDER_ID` trae el numero interno del POS, de unas 15 cifras, que el equipo no reconoce.
+En la prueba de la Fase 4 se comprueba que el numero que llega por WhatsApp es el mismo que
+se ve en **Pedidos** del POS.
+
 **Si la tienda NO cobra contra entrega**, `COD` sale en cero: se quita la linea del total
 de las dos plantillas y `COD` de las dos listas `variables`, y se renumeran las demas. Por
-ejemplo, la confirmacion quedaria con `["FULL_NAME", "ORDER_ID", "ITEMS", "FULL_ADDRESS", "PHONE_NUMBER"]`
+ejemplo, la confirmacion quedaria con `["FULL_NAME", "DISPLAY_ID", "ITEMS", "FULL_ADDRESS", "PHONE_NUMBER"]`
 y `{{1}}` a `{{5}}`.
 
 `mibot crear-plantillas` revisa que el numero de variables del texto, de la lista y de los
@@ -84,7 +95,7 @@ Teléfono: {{6}}
 ```
 
 - Ejemplos: `Carolina`, `1024`, `Maceta de barro x2`, `$89.900`, `Calle 45 #12-30, Bogotá`, `300 123 4567`
-- Variables: `["FULL_NAME", "ORDER_ID", "ITEMS", "COD", "FULL_ADDRESS", "PHONE_NUMBER"]`
+- Variables: `["FULL_NAME", "DISPLAY_ID", "ITEMS", "COD", "FULL_ADDRESS", "PHONE_NUMBER"]`
 
 **Plantilla de recordatorio** (`recordatorio_confirmacion`)
 
@@ -101,7 +112,7 @@ Confírmalo con el botón de abajo para poder prepararlo 🪴
 ```
 
 - Ejemplos: `Carolina`, `1024`, `Maceta de barro x2`, `$89.900`
-- Variables: `["FULL_NAME", "ORDER_ID", "ITEMS", "COD"]`
+- Variables: `["FULL_NAME", "DISPLAY_ID", "ITEMS", "COD"]`
 
 **Mensaje de gracias**
 
@@ -163,10 +174,25 @@ Estado segun Meta:
     Meta la esta revisando. Tarda de minutos a 48 horas.
 ```
 
-`PENDING` es "en revision". Cuando las dos digan `APPROVED, UTILITY`, se puede montar.
+`PENDING` es "en revision". Cuando las dos digan `APPROVED, UTILITY`, se puede montar. Si
+dice `PENDING, MARKETING`, Meta ya la paso a Marketing aunque siga en revision: no esperes
+a que la apruebe, corrigela ya.
 
 **Si Meta la rechaza o la pasa a Marketing:** se corrige el texto con el usuario siguiendo
-las reglas de arriba, se le cambia el `nombre` (terminado en `_2`) y se vuelve a correr
-`mibot crear-plantillas`. La vieja se queda en la cuenta sin usarse; no hace falta borrarla.
+las reglas de arriba, se le cambia el `nombre` y se vuelve a correr `mibot crear-plantillas`.
+Una plantilla ya enviada no se edita: siempre es otra. La vieja se queda en la cuenta sin
+usarse; no hace falta borrarla.
+
+- **Si la rechazo al instante** (en segundos, sin motivo): el nombre nuevo tiene que ser
+  otro de verdad, no el mismo con otro final. Despues de un rechazo instantaneo,
+  `confirmacion_pedido_2` tambien se puede rechazar al instante; un nombre distinto, por
+  ejemplo `aviso_pedido_recibido`, con la redaccion cambiada, si puede pasar. Si es la de
+  confirmacion, mira primero la regla 8 (mas texto alrededor de las variables).
+- **Si la paso a Marketing**, busca en el texto lo que suele causarlo: avisar lo que el
+  cliente dejo sin hacer ("quedo sin terminar", "todavia no completa"), hablar de pagar,
+  activar o elegir un plan, invitar a crear algo, nombrar una prueba gratis, listar
+  funciones o preguntarle directo si quiere algo. Pasa como Utilidad nombrar el caso
+  concreto del cliente (su pedido N°, su producto) y ofrecer la ayuda para eso. Cambiar la
+  cabecera por un video no cambia la categoria.
 
 **Cierra la tanda 1 aqui**, con la frase de la espera de Meta (ver `SKILL.md`).

@@ -17,7 +17,14 @@ Justo despues va la prueba con un pedido a su propio numero.
 mibot verificar-confirmacion
 ```
 
-Todo `OK`. Si en la Fase 0 el usuario dijo que ya le llega otra confirmacion automatica
+Todo `OK`. Despues, la **zona horaria de la pagina**: el horario de los pasos (de 8 a 22)
+se cuenta en esa zona, y hay paginas que nacen con la de Vietnam (+7). Que abra Botcake >
+**Configuracion** > **General** (la direccion termina en `/settings`) y te diga que zona
+sale en **Timezone**. Si no es la de su pais, se lo dices: con la de Vietnam el
+recordatorio puede salir de noche en su pais. La cambia el ahi, o tu con su permiso (vale
+para toda la pagina).
+
+Si en la Fase 0 el usuario dijo que ya le llega otra confirmacion automatica
 (`otra_confirmacion_activa`), primero se decide con el cual se queda: con las dos
 encendidas el cliente recibe dos mensajes. Esa otra la apaga el usuario, o tu con su
 permiso y diciendole donde.
@@ -49,7 +56,12 @@ Lee la pantalla antes de cada clic: los nombres pueden variar un poco.
 
 1. En su tienda: **Ajustes** > **Notificación** > pestaña **«Actualizaciones de pedidos»**.
    Mira primero las reglas que ya hay: si alguna ya manda una secuencia de Botcake en el
-   estado Nuevo, avisale antes de crear otra.
+   estado Nuevo, avisale antes de crear otra. Mira tambien la pestana **«Envío»** de esa
+   misma pantalla: puede traer mensajes del POS ya encendidos con textos genericos
+   («Etiqueta de envío creada», «Pedido entregado») que hoy no salen solo porque arriba de
+   las pestanas no hay ninguna linea de WhatsApp elegida. Si al crear la regla se elige la
+   linea, esos avisos pueden empezar a salir a clientes reales: ensenaselos y que decida si
+   se apagan (con su interruptor) antes de seguir.
 2. **Agregar** > pestaña **Botcake**.
 3. Llena:
    - **Nombre:** `Confirmación de pedidos`.
@@ -76,7 +88,9 @@ para pedidos normales.
 
 ## Paso 4. La prueba (la hace el usuario)
 
-Con su **WhatsApp personal**, no el de la tienda:
+Con su **WhatsApp personal**, no el de la tienda. Si con ese numero tuvo hace poco una
+conversacion que atendio una persona del equipo, mejor otro numero: ver «Al cliente que
+hablo con el equipo no le llega» en la tabla de abajo.
 
 > "Ahora la prueba. Crea un pedido de prueba a tu nombre, con tu numero personal completo
 > (con el codigo del pais), un producto cualquiera y una direccion. En menos de un par de
@@ -86,7 +100,10 @@ Si sus pedidos llegan de una tienda (Shopify, Webcake...), tambien puede hacer e
 prueba desde ahi: es la prueba mas real. Si lo crea en el POS: **Pedidos** > crear pedido,
 y lo guias leyendo la pantalla.
 
-Cuando le llegue:
+Cuando le llegue, que compare el **numero del pedido** del WhatsApp con el que ve en
+**Pedidos** del POS. Si llega un numero largo, de unas 15 cifras, la plantilla esta usando
+el numero interno (`ORDER_ID`) en vez del visible (`DISPLAY_ID`): anotalo en `pendientes`
+y apaga con `mibot apagar-confirmacion`, porque hay que rehacer la plantilla (Fase 2).
 
 1. Que toque **«Sí, confirmar»**. Le tiene que llegar el mensaje de gracias. Comprueba las
    marcas:
@@ -101,7 +118,15 @@ Cuando le llegue:
    esa marca el bot deja de contestarle: que se la quite despues en la bandeja de Pancake.
 3. Opcional: un tercer pedido sin tocar nada. A las 2 horas (dentro del horario) le llega
    el recordatorio, y al dia siguiente queda con `Sin respuesta`. Se revisa en la proxima
-   sesion con `mibot respuestas`.
+   sesion con `mibot respuestas`. Si las 2 horas caen fuera del horario (un pedido de las 9
+   de la noche), el recordatorio no se salta: queda guardado y sale cuando abre el horario,
+   a las 8 de la manana.
+
+Ojo con los pedidos de prueba seguidos desde el mismo numero: cada pedido nuevo vuelve a
+inscribirlo en la secuencia y **reinicia el reloj** de los pasos. El recordatorio sale a las
+2 horas del ultimo pedido, no del primero, y no queda rastro de que se reinicio. Las
+estadisticas de cada paso cuentan personas, no envios. Lo mismo le pasa a un cliente real
+que hace dos pedidos seguidos.
 
 Al terminar, que **cancele los pedidos de prueba en el POS** (cancelar, no borrar) para que
 nadie los despache.
@@ -118,8 +143,10 @@ Todo `OK`, con los tres pasos encendidos. Guarda `mi-confirmacion.json`
 | Lo que pasa | Lo primero que se revisa |
 |---|---|
 | No llega ningun WhatsApp | El origen del pedido de prueba esta marcado en la regla; la regla esta encendida; el pedido tiene el telefono con codigo de pais; el saldo; `mibot verificar-confirmacion --encendido` |
+| Al cliente que hablo con el equipo no le llega | Si una persona del equipo le contesto hace poco o pidio un asesor, Botcake pausa el bot para ese contacto, y con el bot pausado los mensajes de la secuencia **no salen y no dejan error**. Este recorrido todavia no lo arregla solo: anotalo en `pendientes` y que el equipo le mande la confirmacion a mano (fila siguiente). Si paso en la prueba, se repite con otro numero |
+| Hay que mandar la confirmacion a mano | Desde el **Live chat de Botcake**, no desde el Multichat de Pancake: Botcake > **Live chat** > la conversacion del cliente > boton **Enviar flujo** (la flecha curva junto a la caja del mensaje) > el flujo de respaldo del paso 1 (su numero lo da `mibot verificar-confirmacion`). Mandada desde el Multichat, la plantilla llega pero sus botones no abren ningun flujo |
 | Llega con huecos ("Hola , ...") | Ese dato falta en el pedido del POS |
-| Toca el boton y no pasa nada | Los flujos de respuesta estan publicados (`mibot verificar-confirmacion`) |
+| Toca el boton y no pasa nada | Los flujos de respuesta estan publicados (`mibot verificar-confirmacion`). Si esa plantilla la mando alguien a mano desde el Multichat de Pancake, sus botones no abren nada: reenviarla desde el Live chat de Botcake (fila de arriba) |
 | Las marcas no cambian | `mibot verificar-confirmacion`; si dice que todo esta bien, protocolo de `../botcake-mi-primer-bot/references/09-reportar-un-fallo.md` |
 
 Si algo sale mal y no se resuelve en el momento: `mibot apagar-confirmacion` antes de
@@ -137,6 +164,10 @@ Un resumen corto en el chat:
   - `Confirmado`: se puede despachar.
   - `Asesor`: pidio cambiar algo; hay que escribirle.
   - `Sin respuesta`: no contesto en un dia; hay que llamarlo antes de despachar.
+  - Un cliente con el que el equipo hablo hace poco puede no recibir la confirmacion (el
+    bot queda en pausa para el). Si hay que mandarsela a mano, desde el Live chat de
+    Botcake con **Enviar flujo**, nunca desde el Multichat: desde ahi los botones no
+    funcionan.
 - **Si el cliente contesta escribiendo** ("si", "ok") en vez de tocar el boton, el sistema
   no lo toma como confirmacion: le llega el recordatorio y al dia queda en `Sin respuesta`.
   Por eso esa lista se revisa todos los dias. Si ademas tiene encendido el bot que

@@ -81,6 +81,15 @@ filtro «Etiqueta igual R1») o si hay mas de un recordatorio.
 **Que recomendar:** quitar los seguimientos de menos de 24 horas, dejar uno como mucho, sin
 hablar de pago. Texto: "Hola, vi que nos escribiste. Si tienes alguna duda, aqui estoy."
 
+**Con cuidado: el seguimiento del agente de IA.** Si tiene un agente de Botcake, puede
+tener encendido el seguimiento automatico cuando el cliente se calla (en la configuracion de
+la IA, Botcake > **Configuracion** > **Integraciones** > tarjeta **AI**; puede aparecer como
+"Further discussion"). Ese seguimiento puede ser justo el que devuelve a parte de los
+clientes que se iban: antes de recomendar quitarlo, que el usuario cuente en la bandeja
+cuantos contestan despues de ese mensaje. Y revisalo junto con el paso a una persona del
+equipo: si sale despues de que el bot dijo que lo atiende un asesor y el asesor no llego,
+eso si molesta y hay que corregirlo primero.
+
 ## 4. Dos mensajes seguidos sin respuesta
 
 **Que mirar:** algo que manda un segundo mensaje sin que la persona haya contestado el

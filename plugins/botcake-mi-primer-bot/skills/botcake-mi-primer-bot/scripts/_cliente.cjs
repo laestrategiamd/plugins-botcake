@@ -165,6 +165,13 @@ class Botcake {
       if (t) reutilizadas.push(nombre);
       ids[nombre] = t ? t.id : (await this.crearEtiqueta(nombre, color)).id;
     }
+    // Una etiqueta recien creada puede cambiar de id a los pocos segundos: se relee por nombre
+    // antes de usar los ids en el flujo.
+    if (reutilizadas.length < specs.length) {
+      await dormir(10000);
+      const ahora = new Map((await this.etiquetas()).map((t) => [t.name, t.id]));
+      for (const n of Object.keys(ids)) if (ahora.has(n)) ids[n] = ahora.get(n);
+    }
     return { ids, reutilizadas };
   }
 

@@ -91,6 +91,21 @@ llevar a una restriccion, y que hacer:
 
 Se activa diciendo *revisa que mi WhatsApp este bien* o *mi WhatsApp tiene calidad baja*.
 
+### Tu CRM de Pancake (quinto recorrido)
+
+Ordena el CRM de Pancake (el de crm.pancake.vn) y sube tus clientes:
+
+1. Conecta tu CRM con una clave que creas tu y que no se pega en el chat.
+2. Te dice que listas tienes, cuantas fichas hay en cada una y que datos estan vacios.
+3. Crea los datos que le faltan a la ficha (por ejemplo «Ciudad» o «Talla»).
+4. Sube tus clientes desde un archivo de Excel o Google Sheets: primero un ensayo que no sube
+   nada, despues 3 de prueba que revisas tu y despues el resto. Los que ya estan (mismo
+   telefono o correo) no se suben otra vez.
+5. Baja una lista a un archivo para Excel y encuentra fichas repetidas. No borra nada.
+
+Se activa diciendo *quiero subir mis clientes al CRM* o *revisa mi CRM*. No necesita
+billetera, saldo ni el navegador del plugin.
+
 ## Que necesitas antes de empezar
 
 - Cuenta de Pancake con una pagina conectada (WhatsApp API, Facebook o Instagram). Una
@@ -100,6 +115,8 @@ Se activa diciendo *revisa que mi WhatsApp este bien* o *mi WhatsApp tiene calid
   conecta el dueno de la cuenta). Para los comentarios no hace falta.
 - Para la confirmacion de pedidos: WhatsApp API, los pedidos entrando al POS de Pancake y
   saldo para plantillas de WhatsApp en la billetera (minimo 5 dolares).
+- Para el CRM: el CRM nuevo de Pancake (crm.pancake.vn) y poder crear una clave en su
+  Configuracion (Herramientas, Webhook - API).
 - Node.js y un navegador: si faltan, el plugin te pide permiso y los instala el (Node.js
   desde nodejs.org; si no tienes Google Chrome, Chromium para el navegador del plugin). Tu
   solo autorizas en la ventana del sistema.
@@ -109,7 +126,8 @@ Se activa diciendo *revisa que mi WhatsApp este bien* o *mi WhatsApp tiene calid
 
 Este plugin trabaja sobre tu propia cuenta de Botcake, con tu sesion. No pide ni guarda
 contrasenas: tu inicias sesion en el navegador que se abre. Antes de escribir nada en tu
-cuenta baja un respaldo de lo que ya tienes.
+cuenta baja un respaldo de lo que ya tienes. Para el CRM guarda la clave que creas tu en
+un archivo de tu carpeta que solo lee tu usuario; la puedes apagar en el CRM cuando quieras.
 
 Botcake es una plataforma de terceros y puede cambiar. Si algo deja de funcionar, el plugin
 te lleva por el camino manual para que termines igual, y te pide que reportes el fallo.

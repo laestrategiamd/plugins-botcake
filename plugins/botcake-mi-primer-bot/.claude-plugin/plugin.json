@@ -1,8 +1,8 @@
 {
   "name": "botcake-mi-primer-bot",
   "displayName": "Mi primer bot con Pancake",
-  "version": "0.9.1",
-  "description": "Asistente guiado para construir, montar y encender tus primeros bots en Botcake (ecosistema Pancake): un agente de IA que conversa, las respuestas automaticas a comentarios de Facebook e Instagram, la confirmacion de pedidos por WhatsApp y la revision de salud de tu numero de WhatsApp ante Meta.",
+  "version": "0.10.0",
+  "description": "Asistente guiado para construir, montar y encender tus primeros bots en Botcake (ecosistema Pancake): un agente de IA que conversa, las respuestas automaticas a comentarios de Facebook e Instagram, la confirmacion de pedidos por WhatsApp, la revision de salud de tu numero de WhatsApp ante Meta y tu CRM de Pancake (campos y carga de clientes desde Excel).",
   "author": {
     "name": "Luis Manuel Diaz",
     "email": "luismanuel@laestrategia.agency",
@@ -11,5 +11,5 @@
   "homepage": "https://github.com/laestrategiamd/plugins-botcake",
   "repository": "https://github.com/laestrategiamd/plugins-botcake",
   "license": "MIT",
-  "keywords": ["botcake", "pancake", "whatsapp", "bot", "chatbot", "ia", "automatizacion"]
+  "keywords": ["botcake", "pancake", "whatsapp", "bot", "chatbot", "ia", "automatizacion", "crm"]
 }

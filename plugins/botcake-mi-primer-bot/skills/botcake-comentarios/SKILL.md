@@ -52,9 +52,11 @@ Un texto que dice "tenemos camisas, pantalones y zapatos" le habla de lo que no 
 y se siente robotico. La unica meta del texto es llevar a la persona a WhatsApp. Se puede
 nombrar el rubro general ("ropa deportiva"), nunca la lista.
 
-**3. No se enciende sin un "si" explicito.** El boton "Guardar y activar" pone a responder
-a clientes reales. Se monta todo, se le ensena, y se enciende solo cuando el usuario lo
-autorice con palabras.
+**3. No se enciende sin un "si" explicito.** En la pantalla de comentarios de Botcake los
+interruptores de arriba guardan al instante, sin "Guardar y activar", y cargar el primer
+texto publico puede encenderlos solos: desde ahi responde a clientes reales. Por eso el
+"si" se pide **antes de abrir esa pantalla**, no al final. Antes del "si" solo se monta el
+mensaje privado, que no le escribe a nadie mientras no este enlazado.
 
 ---
 
@@ -142,20 +144,21 @@ y se lo vuelves a ensenar. Los textos aprobados van a `mis-comentarios.json`.
 **Abre:** `references/02-montaje.md`
 
 Con el navegador automatizado del plugin, el usuario inicia sesion en Botcake (tu no le
-pides contrasenas), y tu haces los clics: creas el mensaje privado con sus cinco
-versiones, cargas los seis textos publicos, enlazas el mensaje privado, y dejas la
-moderacion configurada. **Despues de cada pantalla compruebas** que quedo guardado.
+pides contrasenas), y tu haces los clics. En este orden: creas el mensaje privado con sus
+cinco versiones; **le pides el "si"** para encender; y solo con el "si" cargas los seis
+textos publicos, enlazas el mensaje privado, dejas la moderacion configurada, pulsas
+"Guardar y activar" y recargas para comprobar que quedo encendido. **Despues de cada
+pantalla compruebas** que quedo guardado.
 
-Al final de la Fase 3 todo esta montado y **sin encender**.
+Si no da el "si", la fase se queda con el mensaje privado listo y nada en la pantalla de
+comentarios.
 
-### Fase 4. Encender y probar
+### Fase 4. Probar
 
 **Abre:** `references/03-prueba.md`
 
-Le pides el "si" para encender, pulsas "Guardar y activar", recargas la pantalla y
-compruebas que quedo encendido. Despues el usuario prueba desde su cuenta personal:
-comenta en una publicacion suya y mira la respuesta publica, el mensaje privado y que un
-comentario con un telefono se oculte.
+El usuario prueba desde su cuenta personal: comenta en una publicacion suya y mira la
+respuesta publica, el mensaje privado y que un comentario con un telefono se oculte.
 
 Cierras con el resumen de lo montado y como apagarlo.
 

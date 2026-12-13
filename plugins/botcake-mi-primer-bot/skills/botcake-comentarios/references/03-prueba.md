@@ -1,30 +1,13 @@
-# Fase 4: encender y probar
+# Fase 4: probar
 
-## El "si"
+## Antes de la prueba
 
-Antes de tocar el boton, pregunta con estas palabras:
-
-> "Todo esta montado y apagado. Si lo enciendo, desde ese momento cada persona que comente
-> en tu pagina va a recibir la respuesta publica y el mensaje privado, y se van a ocultar
-> los comentarios con telefonos, enlaces o las palabras de la lista. ¿Lo enciendo?"
-
-Sin un "si" con palabras, no se enciende. Si dice que no o que despues, guardas
-`mis-comentarios.json` con `encendido: false` y ahi queda.
-
----
-
-## Encender
-
-1. En `botcake.io/<identificador>/comment`, pulsa **Guardar y activar** (boton del
-   encabezado). Si el clic no responde, este codigo lo pulsa por dentro de la pagina:
-   ```js
-   () => { const b = [...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'Guardar y activar'); b.click(); }
-   ```
-2. **Recarga la pagina** y comprueba tres cosas leyendola: que "Respuesta automatica a
-   comentarios" y "Bandeja de entrada automatica" siguen encendidos, y que en la pestaña
-   Bandeja de entrada sigue el flujo `DM ...` enlazado. Sin recargar no vale: la pantalla
-   puede mostrar todo encendido sin haberlo guardado.
-3. Guarda `mis-comentarios.json` (`cuentas.<red>.encendido: true`).
+El "si" y el encendido ya se hicieron en la Fase 3 (`02-montaje.md`, "Antes del paso 3" y
+paso 6): la pantalla de comentarios guarda al instante, asi que no se puede montar apagada.
+Si `cuentas.<red>.encendido` es `false` en `mis-comentarios.json`, no hay nada que probar:
+vuelves a "Antes del paso 3". Si esta tanda empieza en una conversacion nueva, recarga
+`botcake.io/<identificador>/comment` y repite la comprobacion del paso 6 antes de pedirle
+la prueba.
 
 ---
 
@@ -35,7 +18,8 @@ Tu no puedes comentar por el: se hace desde su cuenta personal. Diselo asi:
 > "Ahora la prueba. Desde tu cuenta personal (no la de la marca), comenta cualquier
 > publicacion de tu pagina con algo como 'me interesa'. Deberian pasar dos cosas en menos
 > de un minuto: una respuesta debajo de tu comentario con tu nombre, y un mensaje privado
-> con el enlace a tu WhatsApp. Cuentame que ves."
+> con el enlace a tu WhatsApp. Si no ves la respuesta, recarga la publicacion: a veces
+> Facebook no la muestra hasta recargar. Cuentame que ves."
 
 Despues, la moderacion:
 
@@ -55,9 +39,16 @@ Lo que tiene que pasar:
 | En Instagram | La respuesta publica trae el numero escrito; el privado 5 trae el boton "Ir a WhatsApp" |
 
 Si el mensaje privado no llega: revisa que el flujo siga enlazado en la pestaña Bandeja de
-entrada. Si la respuesta publica no sale: revisa el interruptor "Respuesta automatica a
-comentarios", y si esa publicacion tiene "Solo responder por publicacion" activo (eso anula
-la configuracion general para ese post).
+entrada. Si la respuesta publica no sale: que recargue la publicacion; despues revisa el
+interruptor "Respuesta automatica a comentarios", y que el interruptor de arriba
+"Responder segun publicaciones especificas" este apagado (encendido, solo responden las
+publicaciones configuradas una por una y la configuracion general deja de aplicar al resto).
+
+Si Facebook responde y el Instagram no, con la misma configuracion, casi siempre es la
+conexion del Instagram con Botcake: a Botcake no le estan llegando los comentarios. Los
+textos y los interruptores no son la causa. Que reconecte el Instagram siguiendo
+`../botcake-mi-primer-bot/references/00b-arranque-desde-cero.md`, bloque 3, apartado
+Instagram (el usuario hace los clics), y que repita la prueba.
 
 ---
 

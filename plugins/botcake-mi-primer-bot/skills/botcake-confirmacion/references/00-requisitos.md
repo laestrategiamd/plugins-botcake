@@ -62,11 +62,19 @@ retomamos."*
 **Por que:** cada mensaje de plantilla lo cobra Meta, y Pancake lo descuenta de la cuenta
 prepago de la billetera. Sin saldo no sale ningun mensaje, y nadie avisa.
 
-**Como se comprueba:** en Botcake, **Configuracion > Facturacion** (la direccion termina en
-`/settings/billing`). Ahi esta el saldo de la cuenta prepago, con una linea para WhatsApp.
+**Como se comprueba:** en Botcake, **Configuracion > Cuenta prepago** (la direccion termina
+en `/settings/billing`). Ahi sale el **Saldo de la cuenta**; si la pantalla lo separa por
+linea, el que cuenta aqui es el de WhatsApp.
 Meta exige **minimo 5 dolares** para enviar plantillas. Pidele que te diga cuanto sale.
 El precio de cada mensaje lo pone Meta segun el pais (en Utilidad son centavos de dolar);
 no des una cifra exacta: esta en la tabla de precios de Meta y cambia.
+
+**No solo cuestan las plantillas.** Desde el 1 de octubre de 2026 Meta cobra tambien los
+mensajes de servicio (los que salen dentro de las 24 horas despues de que el cliente
+escribe o toca un boton): cada numero tiene 1.000 gratis al mes y, del 1.001 en adelante,
+cada uno cuesta lo mismo que una plantilla de Utilidad de ese pais. Aqui cuentan los
+mensajes de gracias y de modificar, y tambien cada respuesta del bot que conversa si lo
+tiene en el mismo numero. Diselo para que el saldo no se le acabe antes de lo que espera.
 
 **Si no hay billetera o esta en cero:** la conecta y la recarga **el dueno de la cuenta**,
 porque es facturacion. Los pasos estan en `../botcake-mi-primer-bot/references/00b-arranque-desde-cero.md`,

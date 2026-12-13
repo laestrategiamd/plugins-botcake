@@ -45,9 +45,16 @@ Es un circulo con una salida por cada accion, y una puerta a la entrada:
 4. **La espera.** Se queda esperando el siguiente mensaje del cliente y **vuelve a la
    puerta**, no directo al agente: asi, si a mitad de la conversacion alguien del equipo
    marco `Asesor`, el bot tambien se calla.
+   Una foto o una nota de voz llegan a la espera y la IA las lee y las escucha. Lo que no
+   llega es el texto que el cliente escribe junto a una foto. Y una reaccion, un sticker,
+   una foto o un audio llegan sin texto: el agente puede volver a contestar el ultimo
+   texto que el cliente escribio, aunque sea de antes (arreglo en `08-cuando-falla.md`).
 5. **El limite de dos intentos.** Si el agente no logra contestar (se cae, se queda sin
    saldo), el flujo le pide al cliente que lo repita; si falla dos veces seguidas, pasa la
    conversacion a una persona. Sin esto el cliente se queda sin respuesta y nadie se entera.
+   Ojo: si la IA esta apagada para ese cliente (paso a una persona, o la pausa por
+   respuesta del equipo), el agente se queda callado **sin pasar por esta salida**: no
+   pide que repita ni avisa a nadie.
 
 **Por que en circulo:** si el flujo terminara despues de contestar, el bot solo respondería
 un mensaje y se quedaría mudo. El circulo es lo que hace que la conversacion siga.
@@ -60,7 +67,8 @@ un mensaje y se quedaría mudo. El circulo es lo que hace que la conversacion si
 |-------------|------------------|
 | "te conecto con una persona del equipo" | Pone la etiqueta de aviso al equipo y **apaga el agente**. No manda otro mensaje: el agente ya se lo dijo al cliente con esa frase |
 | "ya quedaron anotados tus datos" | Pone la etiqueta del cliente calificado (los datos como nombre y ciudad ya los guardo la extraccion automatica del agente, paso 7 del montaje) |
-| "te comparto el catalogo" | Manda la imagen o el enlace del catalogo, y el agente sigue |
+| "te comparto el catalogo" | Manda la imagen o el enlace del catalogo, y el agente sigue. La imagen, en **JPG**: una PNG que falla al enviarse corta el resto del flujo y el siguiente mensaje del cliente se queda sin respuesta |
+| "no te volveremos a escribir" | Pone la etiqueta `Baja` cuando el cliente pide que no le escriban mas. Sin esta rama el bot le sigue ofreciendo cosas y nadie sabe a quien no escribirle |
 
 Las frases van **dentro del mensaje normal** del agente: el cliente lee "Claro, te conecto
 con una persona del equipo", no un codigo. Nunca en mayusculas ni en una linea suelta
@@ -163,3 +171,5 @@ En la seccion `flujo`, una entrada por rama:
 - `mensaje_reintento`: lo que dice el bot cuando no logra contestar. Escribelo en el tono
   del negocio (de tu o de usted). Si lo dejas vacio, usa uno generico. Cuando falla dos
   veces, el mensaje de traspaso sale de `escalado.mensaje_de_traspaso` (o uno generico).
+  Si de noche nadie atiende, ese mensaje no promete "en un momento": dice cuando le van a
+  contestar.

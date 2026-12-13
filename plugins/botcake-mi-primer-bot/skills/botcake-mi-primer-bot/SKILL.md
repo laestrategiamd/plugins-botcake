@@ -276,6 +276,8 @@ Diselo si el usuario lo pide, para que sepa donde esta el limite:
   como dos recorridos separados; el de comentarios no necesita billetera.
 - No confirma pedidos por WhatsApp: eso es la skill hermana `botcake-confirmacion`, del
   mismo plugin (necesita WhatsApp API y que los pedidos lleguen al POS de Pancake).
+- No sube clientes al CRM ni ordena sus campos: eso es la skill hermana `pancake-crm`, del
+  mismo plugin.
 
 - No crea cuentas ni conecta paginas POR el usuario: las cuentas, las contrasenas y los
   pagos son de el. Lo que SI hace es acompanarlo paso a paso a hacerlo el mismo

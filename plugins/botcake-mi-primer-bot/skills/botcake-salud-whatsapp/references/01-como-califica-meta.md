@@ -40,6 +40,11 @@ Mira sobre todo los **ultimos 7 dias**: lo que se corrige hoy se nota en una o d
 - **Las 24 horas:** despues de que la persona escribe, el negocio puede contestarle libremente
   durante 24 horas. Pasado ese tiempo, o para escribirle primero, solo con una **plantilla**
   aprobada por Meta.
+- **Libre no quiere decir gratis:** desde el 1 de octubre de 2026 Meta cobra tambien esos
+  mensajes de servicio. Cada numero tiene 1.000 gratis al mes; del 1.001 en adelante cada uno
+  cuesta lo mismo que una plantilla de Utilidad de ese pais, y **las respuestas del bot
+  cuentan**. Si la persona llego por un anuncio de clic a WhatsApp, la ventana gratis sube de
+  72 horas a 7 dias; la de 24 horas para contestar libremente no cambia.
 - **Tipos de plantilla:** **Utilidad** (avisos de algo que la persona hizo: su pedido, su
   cita), **Marketing** (promociones, novedades, recordatorios de compra) y **Autenticacion**
   (codigos). Meta decide el tipo al revisarla, y puede pasar a Marketing una que se mando como

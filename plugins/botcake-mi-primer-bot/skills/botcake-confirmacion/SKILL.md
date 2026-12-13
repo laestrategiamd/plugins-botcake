@@ -136,7 +136,8 @@ Cinco preguntas, todas de una vez:
 3. **Cobra contra entrega?** Si cobra por adelantado, el monto del pedido no va en el
    mensaje (en el POS ese valor sale en cero). Ver `references/01-textos.md`.
 4. **Cuanto tiempo espera para el recordatorio.** Por defecto 2 horas, y solo entre las 8
-   de la manana y las 10 de la noche.
+   de la manana y las 10 de la noche. El horario tiene que ser un rango real: uno de 0 a 24
+   no llego a correr, y Botcake no deja saltarse dias de la semana (corre todos los dias).
 5. **Quien del equipo atiende** a los que tocan «Modificar datos» y a los «Sin respuesta».
    Tiene que existir esa persona: el sistema los marca, no los llama.
 
